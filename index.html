@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>일단 해보는 겨울방학 | 미래인재센터 동계방학 프로그램</title>
-<meta name="description" content="미래인재센터 동계방학 프로그램 9종 안내">
+<meta name="description" content="미래인재센터 동계방학 프로그램 12종 안내">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -16,15 +16,14 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--snow);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+body{background:var(--snow);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%;word-break:keep-all}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
 /* 상단 바 */
 .bar{position:sticky;top:0;z-index:10;background:rgba(245,249,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ice)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.bar b{font-weight:700;font-size:15px}
 .btn{display:inline-block;background:var(--pop);color:#fff;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px;border:0;font-size:15px;cursor:pointer}
 .btn:hover{background:#e85a1d}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
@@ -51,8 +50,10 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.02em;margin-b
 .chip{font:inherit;font-weight:500;padding:9px 16px;border-radius:999px;border:2px solid var(--ice);background:var(--white);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* 카드 */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+/* 카드: 컴퓨터 4칸, 태블릿 2칸, 스마트폰 1칸 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
 .card{background:var(--white);border:2px solid var(--ice);border-left:8px solid var(--c);border-radius:6px 18px 18px 6px;padding:20px 20px 16px}
 .card[hidden]{display:none}
 .card .gname{font-size:13px;font-weight:700;color:var(--c);margin-bottom:6px}
@@ -88,7 +89,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mid);text-align:center}
 
 <header class="bar">
   <div class="wrap">
-    <img id="centerName" src="logo.png" alt="미래인재센터" style="height:40px;display:block">
+    <img id="centerName" src="logo.png" alt="미래인재센터" style="height:32px;display:block">
     <a class="btn" id="applyTop" href="#programs">프로그램 신청</a>
   </div>
 </header>
@@ -109,7 +110,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mid);text-align:center}
 
   <section id="programs">
     <div class="wrap">
-      <h2>9개 중에 하나쯤은 있겠지</h2>
+      <h2>12개 중에 하나쯤은 있겠지</h2>
       <p class="hint">관심 있는 분야를 눌러 보세요. 카드의 ‘자세히’를 누르면 일정과 대상이 나옵니다.</p>
       <div class="chips" id="chips" role="group" aria-label="프로그램 분류"></div>
       <div class="grid" id="grid"></div>
@@ -141,15 +142,14 @@ footer{padding:24px 0;font-size:14px;color:var(--mid);text-align:center}
    ===================================================================== */
 
 const SITE = {
-  centerName: "미래인재센터",
   title: ["일단 해보는", "겨울방학"],           // 두 줄로 나뉘어 표시됩니다
-  subtitle: "2026 동계방학 미래인재센터 프로그램 9가지",
-  lead: "계획은 나중에 세워도 됩니다. 지금은 마음 가는 프로그램부터 일단 해 보세요.",
+  subtitle: "2026 동계방학 미래인재센터 프로그램 12종",
+  lead: ["계획은 나중에 세워도 됩니다.", "지금은 마음 가는 프로그램부터 일단 해 보세요."],  // 따옴표 덩어리 하나가 한 줄
   closingTitle: "일단 해보자, 이번 겨울",
-  applyUrl: "https://aladdin.khu.ac.kr/portfolio/ptfol/imng/icmpNsbjtPgm/findIcmpNsbjtPgmList.do?paramStart=paramStart&ssoReChk=ok",                               // 신청 폼(구글폼/네이버폼) 주소를 넣으세요
+  applyUrl: "https://aladdin.khu.ac.kr/portfolio/ptfol/imng/icmpNsbjtPgm/findIcmpNsbjtPgmList.do?paramStart=paramStart&ssoReChk=ok",
   deadline: "",                                // 신청 마감일 예: "2026-12-20" (비우면 D-day 숨김)
   deadlineLabel: "신청 마감",
-  contact: "문의: 미래인재센터 · 031-201-3061~5 / khwa5045@khu.ac.kr"
+  contact: "문의: 미래인재센터 · 전화번호/이메일을 입력하세요"
 };
 
 const GROUPS = {
@@ -158,12 +158,15 @@ const GROUPS = {
   major:  { name: "내 전공에 딱 맞는 특강", color: "var(--g3)" }
 };
 
-/* group: basic | target | major
+/* group: basic | target | major  (같은 그룹 4개씩 연달아 두면 한 줄이 한 그룹이 됩니다)
    period/target/mode: 확정되면 입력 (비어 있으면 "추후 안내"로 표시)
    url: 프로그램별 신청 링크가 따로 있으면 입력 (비우면 SITE.applyUrl 사용) */
 const PROGRAMS = [
   { group:"basic",  name:"마인드클래스(커리어완성반)",
-    line:"내 진로와 강점을 정리하고 방학 계획을 세우는 커리어 기초 과정",
+    line:"진로 방향을 정하고 커리어 계획을 완성하는 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"basic",  name:"마인드클래스(취업완성반)",
+    line:"취업 준비를 마무리하고 실전 역량을 완성하는 과정",
     period:"", target:"", mode:"", url:"", tags:[] },
   { group:"basic",  name:"취업완벽대비 Just Do It",
     line:"서류부터 면접까지, 취업 준비를 한 번에 정리하는 과정",
@@ -181,6 +184,9 @@ const PROGRAMS = [
   { group:"target", name:"국제기구 진출 준비반",
     line:"국제기구 진출을 목표로 하는 학생을 위한 준비 과정",
     period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"target", name:"NCS 공기업대비반",
+    line:"NCS 필기와 공기업 채용 전형을 준비하는 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
 
   { group:"major",  name:"디자인/예술 전공 분야 특강",
     line:"디자인·예술 전공자를 위한 분야 특화 특강",
@@ -190,11 +196,14 @@ const PROGRAMS = [
     period:"", target:"", mode:"", url:"", tags:[] },
   { group:"major",  name:"international project 역량강화(심화)",
     line:"국제 프로젝트 수행 역량을 키우는 심화 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"major",  name:"SW 메이커 프로그램",
+    line:"소프트웨어 제작 역량을 키우는 프로그램",
     period:"", target:"", mode:"", url:"", tags:[] }
 ];
 
 const FAQ = [
-  { q:"몇 개까지 신청할 수 있나요?", a:"신청 조건에 해당한다면 제한없이 신청 가능합니다." },
+  { q:"몇 개까지 신청할 수 있나요?", a:"신청 가능 개수와 중복 신청 여부는 추후 안내됩니다." },
   { q:"어느 학년이 신청할 수 있나요?", a:"프로그램별 대상은 카드의 ‘자세히’에서 확인하세요." },
   { q:"신청은 어떻게 하나요?", a:"상단의 ‘프로그램 신청’ 버튼을 눌러 신청서를 작성하면 됩니다." },
   { q:"문의는 어디로 하나요?", a:"페이지 맨 아래 문의처로 연락해 주세요." }
@@ -206,15 +215,13 @@ const FAQ = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-$("centerName").textContent = SITE.centerName;
 $("subtitle").textContent = SITE.subtitle;
-$("lead").textContent = SITE.lead;
+$("lead").innerHTML = SITE.lead.map(esc).join("<br>");
 $("closingTitle").textContent = SITE.closingTitle;
 $("contact").textContent = SITE.contact;
 $("title").setAttribute("aria-label", SITE.title.join(" "));
 $("title").innerHTML = SITE.title.map(t => "<span aria-hidden='true'>" + esc(t) + "</span>").join("");
-["applyHero","applyBottom"].forEach(id => $(id).href = SITE.applyUrl);
-if (SITE.applyUrl !== "#") $("applyTop").href = SITE.applyUrl;
+["applyTop","applyHero","applyBottom"].forEach(id => $(id).href = SITE.applyUrl);
 
 if (SITE.deadline) {
   const d = Math.ceil((new Date(SITE.deadline + "T23:59:59") - new Date()) / 86400000);
