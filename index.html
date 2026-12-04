@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일단 해보는 겨울방학 | 미래인재센터 동계방학 프로그램</title>
+<meta name="description" content="미래인재센터 동계방학 프로그램 9종 안내">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --snow:#F5F9FD; --ink:#12213F; --ice:#CFE5F7; --mid:#5B7592; --pop:#FF6A2B; --white:#fff;
+  --g1:#2F6FDB; --g2:#1E9E8F; --g3:#8A5CD6;
+  font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--snow);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* 상단 바 */
+.bar{position:sticky;top:0;z-index:10;background:rgba(245,249,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ice)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar b{font-weight:700;font-size:15px}
+.btn{display:inline-block;background:var(--pop);color:#fff;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px;border:0;font-size:15px;cursor:pointer}
+.btn:hover{background:#e85a1d}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;padding:72px 0 64px}
+.hero::before{content:"";position:absolute;right:-90px;top:-70px;width:400px;height:400px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g id='a' fill='none' stroke='%23CFE5F7' stroke-width='2.5' stroke-linecap='round'><path d='M50 50V6M50 22L40 12M50 22L60 12M50 36L43 29M50 36L57 29'/></g><use href='%23a' transform='rotate(60 50 50)'/><use href='%23a' transform='rotate(120 50 50)'/><use href='%23a' transform='rotate(180 50 50)'/><use href='%23a' transform='rotate(240 50 50)'/><use href='%23a' transform='rotate(300 50 50)'/></svg>") center/contain no-repeat;z-index:-1}
+.hero::after{content:"";position:absolute;left:-50px;bottom:-60px;width:240px;height:240px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g id='a' fill='none' stroke='%23CFE5F7' stroke-width='3' stroke-linecap='round'><path d='M50 50V6M50 22L40 12M50 22L60 12M50 36L43 29M50 36L57 29'/></g><use href='%23a' transform='rotate(60 50 50)'/><use href='%23a' transform='rotate(120 50 50)'/><use href='%23a' transform='rotate(180 50 50)'/><use href='%23a' transform='rotate(240 50 50)'/><use href='%23a' transform='rotate(300 50 50)'/></svg>") center/contain no-repeat;opacity:.8;z-index:-1}
+.hero p.sub{font-size:clamp(15px,2.4vw,18px);color:var(--mid);font-weight:500;margin-bottom:16px}
+h1{font-weight:900;font-size:clamp(52px,13vw,128px);line-height:1.02;letter-spacing:-.04em}
+h1 span{display:block;animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both}
+h1 span:nth-child(2){animation-delay:.15s}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+.lead{max-width:760px;margin-top:24px;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center}
+#dday{font-weight:700;color:var(--pop);font-size:15px}
+
+/* 필터 */
+section{padding:48px 0}
+h2{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.hint{color:var(--mid);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font:inherit;font-weight:500;padding:9px 16px;border-radius:999px;border:2px solid var(--ice);background:var(--white);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--white);border:2px solid var(--ice);border-left:8px solid var(--c);border-radius:6px 18px 18px 6px;padding:20px 20px 16px}
+.card[hidden]{display:none}
+.card .gname{font-size:13px;font-weight:700;color:var(--c);margin-bottom:6px}
+.card h3{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.card .line{margin-top:8px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:12.5px;background:var(--snow);border:1px solid var(--ice);border-radius:6px;padding:2px 8px;color:var(--mid)}
+details{margin-top:12px;border-top:1px dashed var(--ice);padding-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}
+details[open] summary::after{content:" −"}
+dl{display:grid;grid-template-columns:64px 1fr;gap:4px 8px;margin-top:10px;font-size:14px}
+dt{color:var(--mid)}
+dd{margin:0}
+.card .go{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--pop)}
+
+/* FAQ */
+.faq details{background:var(--white);border:2px solid var(--ice);border-radius:12px;padding:14px 18px;margin-top:10px}
+.faq summary{font-size:16px}
+.faq p{margin-top:8px;font-size:15px}
+
+/* 마무리 */
+.closing{background:var(--ink);color:#fff;text-align:center;padding:64px 0;margin-top:24px}
+.closing h2{font-size:clamp(28px,6vw,48px)}
+.closing p{color:var(--ice);margin:8px 0 24px}
+footer{padding:24px 0;font-size:14px;color:var(--mid);text-align:center}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 span{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <img id="centerName" src="logo.png" alt="미래인재센터" style="height:40px;display:block">
+    <a class="btn" id="applyTop" href="#programs">프로그램 신청</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="sub" id="subtitle"></p>
+      <h1 id="title" aria-label=""></h1>
+      <p class="lead" id="lead"></p>
+      <div class="hero-actions">
+        <a class="btn" href="#programs">프로그램 둘러보기</a>
+        <a class="btn ghost" id="applyHero" href="#">신청하러 가기</a>
+        <span id="dday"></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="programs">
+    <div class="wrap">
+      <h2>9개 중에 하나쯤은 있겠지</h2>
+      <p class="hint">관심 있는 분야를 눌러 보세요. 카드의 ‘자세히’를 누르면 일정과 대상이 나옵니다.</p>
+      <div class="chips" id="chips" role="group" aria-label="프로그램 분류"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h2>자주 묻는 질문</h2>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap">
+      <h2 id="closingTitle"></h2>
+      <p>고민하는 시간에 일단 신청부터 해 보세요.</p>
+      <a class="btn" id="applyBottom" href="#">프로그램 신청하기</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap" id="contact"></div></footer>
+
+<script>
+/* =====================================================================
+   ✏️ 여기만 수정하세요. 아래 SITE / GROUPS / PROGRAMS / FAQ 내용을 바꾸면
+   화면에 그대로 반영됩니다. (따옴표 "" 와 쉼표 , 는 지워지지 않게 주의)
+   ===================================================================== */
+
+const SITE = {
+  centerName: "미래인재센터",
+  title: ["일단 해보는", "겨울방학"],           // 두 줄로 나뉘어 표시됩니다
+  subtitle: "2026 동계방학 미래인재센터 프로그램 9가지",
+  lead: "계획은 나중에 세워도 됩니다. 지금은 마음 가는 프로그램부터 일단 해 보세요.",
+  closingTitle: "일단 해보자, 이번 겨울",
+  applyUrl: "https://aladdin.khu.ac.kr/portfolio/ptfol/imng/icmpNsbjtPgm/findIcmpNsbjtPgmList.do?paramStart=paramStart&ssoReChk=ok",                               // 신청 폼(구글폼/네이버폼) 주소를 넣으세요
+  deadline: "",                                // 신청 마감일 예: "2026-12-20" (비우면 D-day 숨김)
+  deadlineLabel: "신청 마감",
+  contact: "문의: 미래인재센터 · 031-201-3061~5 / khwa5045@khu.ac.kr"
+};
+
+const GROUPS = {
+  basic:  { name: "취업 기본기 다지기",   color: "var(--g1)" },
+  target: { name: "목표 기업·산업 정조준", color: "var(--g2)" },
+  major:  { name: "내 전공에 딱 맞는 특강", color: "var(--g3)" }
+};
+
+/* group: basic | target | major
+   period/target/mode: 확정되면 입력 (비어 있으면 "추후 안내"로 표시)
+   url: 프로그램별 신청 링크가 따로 있으면 입력 (비우면 SITE.applyUrl 사용) */
+const PROGRAMS = [
+  { group:"basic",  name:"마이커리어스쿨",
+    line:"내 진로와 강점을 정리하고 방학 계획을 세우는 커리어 기초 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"basic",  name:"취업완벽대비 Just Do It",
+    line:"서류부터 면접까지, 취업 준비를 한 번에 정리하는 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"basic",  name:"코멘토 현직자 직무부트캠프",
+    line:"현직자에게 직접 배우는 실무 직무 역량",
+    period:"", target:"", mode:"", url:"", tags:[] },
+
+  { group:"target", name:"대기업대비반",
+    line:"대기업 채용 전형에 맞춘 집중 준비 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"target", name:"G7 미래산업 커리어 준비반",
+    line:"미래 산업 분야로 진로를 넓히고 싶은 학생을 위한 준비 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"target", name:"국제기구 진출 준비반",
+    line:"국제기구 진출을 목표로 하는 학생을 위한 준비 과정",
+    period:"", target:"", mode:"", url:"", tags:[] },
+
+  { group:"major",  name:"디자인/예술 전공 분야 특강",
+    line:"디자인·예술 전공자를 위한 분야 특화 특강",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"major",  name:"예체능(스포츠)분야 특강",
+    line:"예체능·스포츠 분야 진로를 위한 특강",
+    period:"", target:"", mode:"", url:"", tags:[] },
+  { group:"major",  name:"international project 역량강화(심화)",
+    line:"국제 프로젝트 수행 역량을 키우는 심화 과정",
+    period:"", target:"", mode:"", url:"", tags:[] }
+];
+
+const FAQ = [
+  { q:"몇 개까지 신청할 수 있나요?", a:"신청 조건에 해당한다면 제한없이 신청 가능합니다." },
+  { q:"어느 학년이 신청할 수 있나요?", a:"프로그램별 대상은 카드의 ‘자세히’에서 확인하세요." },
+  { q:"신청은 어떻게 하나요?", a:"상단의 ‘프로그램 신청’ 버튼을 눌러 신청서를 작성하면 됩니다." },
+  { q:"문의는 어디로 하나요?", a:"페이지 맨 아래 문의처로 연락해 주세요." }
+];
+
+/* =====================================================================
+   아래는 화면을 만드는 코드입니다. 수정하지 않아도 됩니다.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("centerName").textContent = SITE.centerName;
+$("subtitle").textContent = SITE.subtitle;
+$("lead").textContent = SITE.lead;
+$("closingTitle").textContent = SITE.closingTitle;
+$("contact").textContent = SITE.contact;
+$("title").setAttribute("aria-label", SITE.title.join(" "));
+$("title").innerHTML = SITE.title.map(t => "<span aria-hidden='true'>" + esc(t) + "</span>").join("");
+["applyHero","applyBottom"].forEach(id => $(id).href = SITE.applyUrl);
+if (SITE.applyUrl !== "#") $("applyTop").href = SITE.applyUrl;
+
+if (SITE.deadline) {
+  const d = Math.ceil((new Date(SITE.deadline + "T23:59:59") - new Date()) / 86400000);
+  $("dday").textContent = d >= 0 ? SITE.deadlineLabel + " D-" + d : SITE.deadlineLabel + " 종료";
+}
+
+let current = "all";
+const chips = $("chips");
+function chipHtml(key, label){
+  return '<button class="chip" data-key="' + key + '" aria-pressed="' + (current===key) + '">' + esc(label) + '</button>';
+}
+chips.innerHTML = chipHtml("all", "전체 " + PROGRAMS.length + "개") +
+  Object.keys(GROUPS).map(k => chipHtml(k, GROUPS[k].name)).join("");
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  current = b.dataset.key;
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.key === current));
+  document.querySelectorAll(".card").forEach(c => c.hidden = current !== "all" && c.dataset.group !== current);
+});
+
+$("grid").innerHTML = PROGRAMS.map(p => {
+  const g = GROUPS[p.group] || {name:"", color:"var(--g1)"};
+  const url = p.url || SITE.applyUrl;
+  const tags = (p.tags || []).map(t => '<span class="tag">' + esc(t) + '</span>').join("");
+  return '<article class="card" data-group="' + p.group + '" style="--c:' + g.color + '">' +
+    '<div class="gname">' + esc(g.name) + '</div>' +
+    '<h3>' + esc(p.name) + '</h3>' +
+    '<p class="line">' + esc(p.line) + '</p>' +
+    (tags ? '<div class="tags">' + tags + '</div>' : '') +
+    '<details><summary>자세히</summary><dl>' +
+      '<dt>일정</dt><dd>' + esc(p.period || "추후 안내") + '</dd>' +
+      '<dt>대상</dt><dd>' + esc(p.target || "추후 안내") + '</dd>' +
+      '<dt>방식</dt><dd>' + esc(p.mode || "추후 안내") + '</dd>' +
+    '</dl></details>' +
+    '<a class="go" href="' + esc(url) + '">이 프로그램 신청하기</a>' +
+  '</article>';
+}).join("");
+
+$("faq").innerHTML = FAQ.map(f =>
+  '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>').join("");
+</script>
+</body>
+</html>
